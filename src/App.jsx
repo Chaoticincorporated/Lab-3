@@ -1,12 +1,13 @@
-import ColorBox from '../Components/ColorBox'
+import ColorBoxesContainer from '../Components/ColorBoxesContainer';
+import ColorBox from '../Components/ColorBox';
 import data from "./data/data";
-import './App.css'
+import './App.css';
 
 function App() {
 
   return (
     <>
-      <ColorBox colors={data}/>
+      <ColorBoxesContainer colors={data}/>
     </>
   )
 }

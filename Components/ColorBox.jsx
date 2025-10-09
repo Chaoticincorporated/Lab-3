@@ -1,17 +1,32 @@
-//import { useState } from "react";
-//i
+import { useState } from "react";
 
-export default function ColorBox({colors}) {
+const getRandomColor = (colors) =>
+{
+    return colors[Math.floor(Math.random()*colors.length)];
+};
 
-    return <div className="colorBoxesContainer">
-        {colors.map((colors, index) => 
-            (<div 
+export default function ColorBox({colors/*, colorsType, singleColor*/}) {
+    const {color, setColor} = useState(getRandomColor(colors));
+    return (
+        <div 
                 className="colorBox" 
-                key={index} 
-                style={{backgroundColor: colors}}
-                //onClick={() => }
+                style={{backgroundColor: color}}
+                onClick={() => setColor(getRandomColor(colors))}
                 >
-                </div>)
-        )}
-    </div>
+            </div>
+        );
 }
+
+/*
+if (colorsType) {
+        
+    }else {
+        return(
+            <div 
+                className="colorBox" 
+                style={{backgroundColor: singleColor}}
+                >
+            </div>
+        )
+    }
+*/
