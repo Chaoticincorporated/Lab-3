@@ -1,16 +1,23 @@
 import ColorBox from "./ColorBox";
 //import { useState } from "react";
 
-export default function ColorBoxesContainer({ colors }) {
+export default function ColorBoxesContainer(props) {
     //const {btnToggle, setBtnToggle} = useState(true);
+    const colorArray = props.colors;
+    function randomColor()
+    {
+        return colorArray[Math.floor(Math.random()*colorArray.length)];
+    }
     return (
         //<div>
             <div className="colorBoxesContainer">
-            {colors.map((color,index) => (   
+            {colorArray.map((index) => (   
                     <ColorBox
-                    colors={colors}
                     key={index}
-                    singleColor={color}
+                    color={randomColor()}
+                    colors={colorArray}
+                    
+                    //singleColor={color}
                     //colorsType={btnToggle}
                     />
                 ))}
